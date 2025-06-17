@@ -1,0 +1,62 @@
+import Container from 'react-bootstrap/Container';
+import Nav from 'react-bootstrap/Nav';
+import Navbar from 'react-bootstrap/Navbar';
+import NavDropdown from 'react-bootstrap/NavDropdown';
+import Button from 'react-bootstrap/Button';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'; 
+import { Image } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+
+function NavBar() {
+  return (
+    <>
+    <Container>
+      <div className="d-flex justify-content-end align-items-center p-2" style={{ background: '#f5f5f5' }}>
+        <Image
+          src="/images/qa/qa1.jpg"
+          roundedCircle
+          width={40}
+          height={40}
+          alt="User Avatar"
+          style={{ objectFit: 'cover' }}
+        />
+      </div>
+      </Container>
+      <Navbar expand="lg" className="bg-body-tertiary">
+        <Container>
+          <Navbar.Brand href="#home">PakClassified</Navbar.Brand>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav className="ms-auto align-items-center">
+              <Nav.Link href="#home">Home</Nav.Link>
+              <Nav.Link href="#about">About</Nav.Link>
+              <NavDropdown title="Categories" id="basic-nav-dropdown">
+                <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
+                <NavDropdown.Item href="#action/3.2">
+                  Another action
+                </NavDropdown.Item>
+                <NavDropdown.Item href="#action/3.3">Something</NavDropdown.Item>
+                <NavDropdown.Divider />
+                <NavDropdown.Item href="#action/3.4">
+                  Separated link
+                </NavDropdown.Item>
+              </NavDropdown>
+              <Nav.Link href="#contact">Contact</Nav.Link>
+            </Nav>
+            <div className="d-flex align-items-center gap-3 ms-3">
+              <Link to="/PostAdvertismentForm" className="text-decoration-none">
+                <Button variant="success" size="lg" className="d-flex align-items-center gap-2">
+                  Post Advertisement
+                  <FontAwesomeIcon icon={faArrowRight} />
+                </Button>
+              </Link>
+            </div>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
+    </>
+  );
+}
+
+export default NavBar;
