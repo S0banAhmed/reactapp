@@ -6,7 +6,9 @@ import Categories from './components/Categories'
 import CategoriesComponents from './components/CategoriesComponents'
 import Home from './components/Home';
 import CarDetails from './components/CarDetails';
-import PostAdvertismentForm from './components/PostAdvertismentForm';
+import Login from './components/Login';
+import Signup from './components/Signup';
+import OTP from './components/OTP';
 
 function App() {
 
@@ -21,7 +23,9 @@ function App() {
           <Route path='/Categories' element={<Categories />} ></Route>
           <Route path='/CategoriesComponents' element={<CategoriesComponents />} ></Route>
           <Route path='/CarDetails' element={<CarDetails />} ></Route>
-          <Route path='/PostAdvertismentForm' element={<PostAdvertismentForm />} ></Route>
+          <Route path='/Login' element={<Login />} ></Route>
+          <Route path='/Signup' element={<Signup />} ></Route>
+          <Route path='/OTP' element={<OTP />} ></Route>
       </Routes>
       </BrowserRouter>
     </>

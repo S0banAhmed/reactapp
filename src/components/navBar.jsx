@@ -7,12 +7,22 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'; 
 import { Image } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import PostAdvertismentForm from './PostAdvertismentForm';
 
 function NavBar() {
+  const [showAdModal, setShowAdModal] = useState(false);
+  const handleOpenAdModal = () => setShowAdModal(true);
+  const handleCloseAdModal = () => setShowAdModal(false);
+
   return (
     <>
     <Container>
+      <div>
+      </div>
       <div className="d-flex justify-content-end align-items-center p-2" style={{ background: '#f5f5f5' }}>
+        <button className='btn btn-success'>Login</button>
+        <button className='btn btn-success'>Signup</button>
         <Image
           src="/images/qa/qa1.jpg"
           roundedCircle
@@ -45,16 +55,15 @@ function NavBar() {
               <Nav.Link href="#contact">Contact</Nav.Link>
             </Nav>
             <div className="d-flex align-items-center gap-3 ms-3">
-              <Link to="/PostAdvertismentForm" className="text-decoration-none">
-                <Button variant="success" size="lg" className="d-flex align-items-center gap-2">
-                  Post Advertisement
-                  <FontAwesomeIcon icon={faArrowRight} />
-                </Button>
-              </Link>
+              <Button variant="success" size="lg" className="d-flex align-items-center gap-2" onClick={handleOpenAdModal}>
+                Post Advertisement
+                <FontAwesomeIcon icon={faArrowRight} />
+              </Button>
             </div>
           </Navbar.Collapse>
         </Container>
       </Navbar>
+      <PostAdvertismentForm show={showAdModal} handleClose={handleCloseAdModal} />
     </>
   );
 }

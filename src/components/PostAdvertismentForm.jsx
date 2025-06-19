@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Button from 'react-bootstrap/Button';
 import Col from 'react-bootstrap/Col';
 import Form from 'react-bootstrap/Form';
@@ -6,12 +6,7 @@ import Row from 'react-bootstrap/Row';
 import Container from 'react-bootstrap/Container';
 import Modal from 'react-bootstrap/Modal';
 
-export default function PostAdvertismentForm() {
-    const [show, setShow] = useState(true);
-
-    const handleClose = () => setShow(false);
-    const handleShow = () => setShow(true);
-
+export default function PostAdvertismentForm({ show, handleClose }) {
     return (
         <Container>
             <Row>
@@ -29,11 +24,11 @@ export default function PostAdvertismentForm() {
                                         <Form.Control type="text" placeholder="Enter Name" />
                                     </Form.Group>
 
+                                </Row>
                                     <Form.Group as={Col} controlId="formGridPrice">
                                         <Form.Label>Price</Form.Label>
                                         <Form.Control type="number" placeholder="Enter Price" />
                                     </Form.Group>
-                                </Row>
 
                                 <Form.Group className="mb-3" controlId="formGridDescription">
                                     <Form.Label>Description</Form.Label>
@@ -44,11 +39,24 @@ export default function PostAdvertismentForm() {
                                     <Form.Label>Features</Form.Label>
                                     <Form.Control placeholder="Enter Features" />
                                 </Form.Group>
-
                                 <Row className="mb-3">
-                                    <Form.Group as={Col} controlId="formGridCity">
-                                        <Form.Label>City</Form.Label>
-                                        <Form.Control />
+                                    <Form.Group as={Col} controlId="formGridStartDate">
+                                        <Form.Label>Start Date</Form.Label>
+                                        <Form.Control type="date" />
+                                    </Form.Group>
+                                    <Form.Group as={Col} controlId="formGridEndDate">
+                                        <Form.Label>End Date</Form.Label>
+                                        <Form.Control type="date" />
+                                    </Form.Group>
+                                </Row>
+                                <Row className="mb-3">
+                                    <Form.Group as={Col} controlId="formGridCategory">
+                                        <Form.Label>Category</Form.Label>
+                                        <Form.Select defaultValue="Choose...">
+                                            <option>Choose...</option>
+                                            <option>...</option>
+                                        </Form.Select>
+                                        
                                     </Form.Group>
 
                                     <Form.Group as={Col} controlId="formGridState">
@@ -59,14 +67,21 @@ export default function PostAdvertismentForm() {
                                         </Form.Select>
                                     </Form.Group>
 
-                                    <Form.Group as={Col} controlId="formGridZip">
-                                        <Form.Label>Zip</Form.Label>
-                                        <Form.Control />
+                                    <Form.Group as={Col} controlId="formGridType">
+                                        <Form.Label>Type</Form.Label>
+                                        <Form.Select defaultValue="Choose...">
+                                            <option>Choose...</option>
+                                            <option>...</option>
+                                        </Form.Select>
                                     </Form.Group>
                                 </Row>
 
-                                <Form.Group className="mb-3" id="formGridCheckbox">
+                                {/* <Form.Group className="mb-3" id="formGridCheckbox">
                                     <Form.Check type="checkbox" label="Check me out" />
+                                </Form.Group> */}
+                                <Form.Group className="mb-3" controlId="formGridImage">
+                                    <Form.Label>Upload Image</Form.Label>
+                                    <Form.Control type="file" />
                                 </Form.Group>
                             </Form>
                         </Modal.Body>
