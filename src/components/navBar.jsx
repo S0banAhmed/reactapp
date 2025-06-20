@@ -9,11 +9,19 @@ import { Image } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
 import PostAdvertismentForm from './PostAdvertismentForm';
+import Login from './Login';
+import Signup from './Signup';
 
 function NavBar() {
   const [showAdModal, setShowAdModal] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [showSignupModal, setShowSignupModal] = useState(false);
   const handleOpenAdModal = () => setShowAdModal(true);
   const handleCloseAdModal = () => setShowAdModal(false);
+  const handleOpenLoginModal = () => setShowLoginModal(true);
+  const handleCloseLoginModal = () => setShowLoginModal(false);
+  const handleOpenSignupModal = () => setShowSignupModal(true);
+  const handleCloseSignupModal = () => setShowSignupModal(false);
 
   return (
     <>
@@ -21,8 +29,8 @@ function NavBar() {
       <div>
       </div>
       <div className="d-flex justify-content-end align-items-center p-2" style={{ background: '#f5f5f5' }}>
-        <button className='btn btn-success'>Login</button>
-        <button className='btn btn-success'>Signup</button>
+        <button className='btn btn-success' onClick={handleOpenLoginModal}>Login</button>
+        <button className='btn btn-success' onClick={handleOpenSignupModal}>Signup</button>
         <Image
           src="/images/qa/qa1.jpg"
           roundedCircle
@@ -64,6 +72,8 @@ function NavBar() {
         </Container>
       </Navbar>
       <PostAdvertismentForm show={showAdModal} handleClose={handleCloseAdModal} />
+      <Login show={showLoginModal} handleClose={handleCloseLoginModal} />
+      <Signup show={showSignupModal} handleClose={handleCloseSignupModal} />
     </>
   );
 }

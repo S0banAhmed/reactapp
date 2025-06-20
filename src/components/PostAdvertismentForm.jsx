@@ -75,10 +75,6 @@ export default function PostAdvertismentForm({ show, handleClose }) {
                                         </Form.Select>
                                     </Form.Group>
                                 </Row>
-
-                                {/* <Form.Group className="mb-3" id="formGridCheckbox">
-                                    <Form.Check type="checkbox" label="Check me out" />
-                                </Form.Group> */}
                                 <Form.Group className="mb-3" controlId="formGridImage">
                                     <Form.Label>Upload Image</Form.Label>
                                     <Form.Control type="file" />
