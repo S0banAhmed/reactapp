@@ -1,9 +1,53 @@
-import React from "react";
+import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLocationDot, faEnvelope, faPhone } from "@fortawesome/free-solid-svg-icons";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export default function ContactUs() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
+  const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("");
+    setLoading(true);
+    try {
+      const response = await fetch("http://localhost:5000/api/company-queries/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (response.ok) {
+        setStatus("success");
+        setForm({ name: "", email: "", subject: "", message: "" });
+        toast.success("Your message has been sent!");
+        setTimeout(() => {
+          window.location.reload();
+        }, 1000);
+      } else {
+        setStatus("error");
+        toast.error("There was an error sending your message. Please try again.");
+      }
+    } catch (err) {
+      setStatus("error");
+      toast.error("There was an error sending your message. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <Container>
     <div>
@@ -17,7 +61,7 @@ export default function ContactUs() {
         }}
       >
         <img
-          src="/images/qa/qa1.jpg" // <-- Change this to your image path if needed
+          src="/images/car/carousel new 2.jpeg"
           alt="Banner"
           style={{
             width: "100%",
@@ -74,7 +118,7 @@ export default function ContactUs() {
     <Row className="mb-5">
       <Col md={6}>
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13613.123456789!2d74.3436!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391904ddc6e8b1b1%3A0x7e8b1b1b1b1b1b1b!2sEVS%20Training%20Institute%20Lahore!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s"
+          src="https://www.google.com/maps?q=EVS+Training+Institute+Lahore,+349+Lahore+–+Kasur+Rd,+Block+M+Gulberg+III,+Lahore,+75300&output=embed"
           width="100%"
           height="350"
           style={{ border: 0 }}
@@ -82,30 +126,33 @@ export default function ContactUs() {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           title="EVS Training Institute Lahore Location"
-        ></iframe>
+        />
       </Col>
       <Col md={6}>
         <div style={{ background: '#fff', padding: '24px', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
           <p style={{ marginBottom: '18px' }}>
             For any inquiries, assistance, or feedback, please fill out our contact form below. Our team is committed to responding promptly to ensure your experience with PakClassified is exceptional.
           </p>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="row mb-3">
               <div className="col">
-                <input type="text" className="form-control" placeholder="Your Name" />
+                <input type="text" className="form-control" placeholder="Your Name" name="name" value={form.name} onChange={handleChange} required />
               </div>
               <div className="col">
-                <input type="email" className="form-control" placeholder="Your Email" />
+                <input type="email" className="form-control" placeholder="Your Email" name="email" value={form.email} onChange={handleChange} required />
               </div>
             </div>
             <div className="mb-3">
-              <input type="text" className="form-control" placeholder="Subject" />
+              <input type="text" className="form-control" placeholder="Subject" name="subject" value={form.subject} onChange={handleChange} required />
             </div>
             <div className="mb-3">
-              <textarea className="form-control" rows="4" placeholder="Leave a message here"></textarea>
+              <textarea className="form-control" rows="4" placeholder="Leave a message here" name="message" value={form.message} onChange={handleChange} required></textarea>
             </div>
-            <button type="submit" className="btn btn-success w-100" style={{ fontWeight: 'bold', fontSize: '1.1rem' }}>Send Message</button>
+            <button type="submit" className="btn btn-success w-100" style={{ fontWeight: 'bold', fontSize: '1.1rem' }} disabled={loading}>
+              {loading ? 'Sending...' : 'Send Message'}
+            </button>
           </form>
+          <ToastContainer />
         </div>
       </Col>
     </Row>

@@ -1,9 +1,9 @@
+import React from 'react';
 import './App.css';
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from './layout/mainLayout'
 import Categories from './components/Categories'
-import CategoriesComponents from './components/CategoriesComponents'
 import Home from './components/Home';
 import CarDetails from './components/CarDetails';
 import Login from './components/Login';
@@ -12,8 +12,11 @@ import OTP from './components/OTP';
 import AboutUs from './components/AboutUs';
 import ContactUs from './components/ContactUs';
 import UserProfile from './components/UserProfile';
+import CarCategories from './components/carCategories';
+
 
 function App() {
+
 
   return (
     <> 
@@ -23,7 +26,6 @@ function App() {
           <Route index element={<Home />} /> 
           <Route path='/Home' element={<Home />} ></Route>
           <Route path='/Categories' element={<Categories />} ></Route>
-          <Route path='/CategoriesComponents' element={<CategoriesComponents />} ></Route>
           <Route path='/CarDetails' element={<CarDetails />} ></Route>
           <Route path='/Login' element={<Login />} ></Route>
           <Route path='/Signup' element={<Signup />} ></Route>
@@ -31,6 +33,8 @@ function App() {
           <Route path='/AboutUs' element={<AboutUs />} ></Route>
           <Route path='/ContactUs' element={<ContactUs />} ></Route>
           <Route path='/UserProfile' element={<UserProfile />} ></Route> 
+          <Route path='/carCategories' element={<CarCategories />} ></Route> 
+
         </Route>
       </Routes>
       </BrowserRouter>
@@ -38,3 +42,4 @@ function App() {
   );
 }
 export default App;
+

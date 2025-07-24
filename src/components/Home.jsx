@@ -8,7 +8,7 @@ export default function Home() {
     return(
         <>
             <CarouselComponent />
-            <Search />
+            {/* <Search /> */}
             <Categories />
             <LatestPost />
         </>

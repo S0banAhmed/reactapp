@@ -1,8 +1,10 @@
 // src/services/api.js
 import axios from 'axios';
+import { blobToBase64 } from './imageHelpers';
 
-const API_BASE_URL = 'https://api.pakclassified.com/v1';
-
+const API_BASE_URL = process.env.REACT_APP_BACKEND_URL ;
+console.log("Base URL")
+console.log(API_BASE_URL);
 // Set up axios instance
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -81,7 +83,7 @@ export const verifyOTP = async (email, otp) => {
 // Categories
 export const fetchCategories = async () => {
   try {
-    const response = await api.get('/categories');
+    const response = await api.get('/categories/getAll');
     return response.data;
   } catch (error) {
     handleError(error);
@@ -91,7 +93,7 @@ export const fetchCategories = async () => {
 // Cars
 export const fetchCars = async (filters = {}) => {
   try {
-    const response = await api.get('/cars', { params: filters });
+    const response = await api.get('/categories/getAll', { params: filters });
     return response.data;
   } catch (error) {
     handleError(error);
@@ -100,7 +102,7 @@ export const fetchCars = async (filters = {}) => {
 
 export const fetchCarDetails = async (id) => {
   try {
-    const response = await api.get(`/cars/${id}`);
+    const response = await api.get(`/categories/${id}`);
     return response.data;
   } catch (error) {
     handleError(error);
@@ -137,7 +139,7 @@ export const postAd = async (adData) => {
       }
     });
     
-    const response = await api.post('/ads', formData, {
+    const response = await api.post('/post-ad/create', formData, {
       headers: {
         'Content-Type': 'multipart/form-data'
       }
@@ -152,14 +154,14 @@ export const updateAd = async (adId, adData) => {
   try {
     const formData = new FormData();
     Object.keys(adData).forEach(key => {
-      if (key !== 'images') {
+      if (key !== 'image') {
         formData.append(key, adData[key]);
-      } else {
-        adData.images.forEach(image => formData.append('images', image));
+      } else if (adData[key]) {
+        formData.append('image', adData[key]);
       }
     });
     
-    const response = await api.put(`/ads/${adId}`, formData, {
+    const response = await api.post(`/post-ad/update/${adId}`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data'
       }
@@ -172,7 +174,7 @@ export const updateAd = async (adId, adData) => {
 
 export const deleteAd = async (adId) => {
   try {
-    await api.delete(`/ads/${adId}`);
+    await api.post(`/post-ad/delete/${adId}`);
     return true;
   } catch (error) {
     handleError(error);
@@ -180,18 +182,10 @@ export const deleteAd = async (adId) => {
 };
 
 // User Profile
-export const updateProfile = async (userId, profileData) => {
+export const updateProfile = async (userId, formData) => {
   try {
-    const formData = new FormData();
-    Object.keys(profileData).forEach(key => {
-      if (key !== 'image') {
-        formData.append(key, profileData[key]);
-      } else if (profileData[key]) {
-        formData.append('image', profileData[key]);
-      }
-    });
-    
-    const response = await api.put(`/users/${userId}`, formData, {
+    // formData is already a FormData object
+    const response = await api.post(`/users/update/${userId}`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data'
       }
@@ -199,5 +193,44 @@ export const updateProfile = async (userId, profileData) => {
     return response.data;
   } catch (error) {
     handleError(error);
+  }
+};
+
+// Get user by ID
+export const getUserById = async (userId) => {
+  try {
+    const response = await api.get(`/users/${userId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+// Fetch user advertisements by ID
+export const fetchUserAdvertisements = async (userId) => {
+  try {
+    const response = await api.get(`/post-ad/user/${userId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const getPostAdsByUserId = async (userId) => {
+  try {
+    // Use the correct route as per your backend (e.g., /postAd/:id)
+    const response = await api.get(API_BASE_URL+`/post-ad/user/${userId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const fetchCategoryImage = async (categoryId) => {
+  try {
+    const response = await api.get(`/images/${categoryId}`);
+    return blobToBase64(response.data); // return the base64 string
+  } catch (error) {
+    return null;
   }
 };
